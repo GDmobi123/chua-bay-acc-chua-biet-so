@@ -1382,7 +1382,7 @@ if (img && img.complete && img.naturalWidth) {
                 modalPhoto.src = story.imageUrl;
             }
             modalWishBody.textContent = story.wishBody;
-            modalWishBody.classList.toggle('text-left', giftId === 'right-green');
+            modalWishBody.style.textAlign = (giftId === 'right-green') ? 'left' : '';
             giftModal.classList.remove('hidden');
             giftModal.classList.add('flex');
         }
