@@ -85,6 +85,9 @@
         const giftModal = document.getElementById('giftModal');
         const modalPhoto = document.getElementById('modalPhoto');
             const modalVideo = document.getElementById('modalVideo');
+                const giftAudio = new Audio('nhac.mp3');
+        giftAudio.preload = 'auto';
+         giftAudio.loop = true;   // bỏ dấu // ở đầu dòng nếu muốn nhạc lặp lại
         const modalWishBody = document.getElementById('modalWishBody');
         const closeModalIconBtn = document.getElementById('closeModalIconBtn');
 
@@ -1383,11 +1386,17 @@ if (img && img.complete && img.naturalWidth) {
             }
             modalWishBody.textContent = story.wishBody;
             modalWishBody.style.textAlign = (giftId === 'right-green') ? 'left' : '';
+                        if (giftId === 'right-green') {
+                giftAudio.currentTime = 0;
+                giftAudio.play().catch(() => {});
+            }
             giftModal.classList.remove('hidden');
             giftModal.classList.add('flex');
         }
 
         function closeGiftModal() {
+                        giftAudio.pause();
+            giftAudio.currentTime = 0;
                         modalVideo.pause();
             modalVideo.currentTime = 0;
             giftModal.classList.add('hidden');
