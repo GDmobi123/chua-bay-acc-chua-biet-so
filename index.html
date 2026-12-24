@@ -528,8 +528,8 @@ BAUBLE_IMAGES.blue.src = 'nguanhsao.png';
                 { ax: -26,  ay: -186, len: 16, r: 13.0, type: 'red',  delay: 0.38 },
                 { ax: 20,  ay: -180, len: 16, r: 13.0, type: 'blue',  delay: 0.38 },
                 { ax: -98,  ay: -158, len: 16, r: 9.5,  type: 'gold', delay: 0.45 },
-                { ax: -100, ay: -100, len: 14, r: 11.5, type: 'red',  delay: 0.52 },
-                { ax: -30, ay: -100, len: 14, r: 11.5, type: 'red',  delay: 0.52 },
+                { ax: -85, ay: -100, len: 14, r: 11.5, type: 'red',  delay: 0.52 },
+                { ax: -30, ay: -107, len: 14, r: 11.5, type: 'red',  delay: 0.52 },
                 { ax: 64,   ay: -122, len: 16, r: 11.0, type: 'gold', delay: 0.58 },
                 { ax: -116, ay: -75,  len: 16, r: 10.0, type: 'gold', delay: 0.65 },
                 { ax: 2,    ay: -64,  len: 22, r: 12.0, type: 'blue', delay: 0.72 },
@@ -797,6 +797,8 @@ BAUBLE_IMAGES.blue.src = 'nguanhsao.png';
                     targetCtx.beginPath();
                     targetCtx.arc(dot.x, dot.y, dot.r * dotP, 0, Math.PI * 2);
                     targetCtx.fill();
+                                    targetCtx.restore();   // bỏ vùng cắt, để dây hiện trọn vẹn
+                targetCtx.save();      // giữ cân bằng với restore() ở cuối khối
                 });
 
                 // 2b. 5 dây kim tuyến uốn lượn với hạt đỏ & vàng xen kẽ ôm sát tán cây
